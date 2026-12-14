@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#641f2a">
+  <meta name="description" content="Discover a curated South Indian bridal jewellery collection at Sri Lakshmi.">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Sri Lakshmi South Indian Bridal Jewellery</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="announcement-bar">A little something for your big day <span>— enjoy 10% off your first order with FIRST10</span></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="Main navigation" aria-hidden="true">
+    <div class="side-drawer-header"><span>Browse</span><button id="closeSidebar" type="button" aria-label="Close navigation">×</button></div>
+    <nav class="drawer-main">
+      <button type="button" data-action="drawer-category" data-category="All"><span>⌂</span> Home</button>
+      <button type="button" data-action="drawer-category" data-category="All"><span>⌘</span> All Jewellery</button>
+      <button type="button" data-action="drawer-collection" data-collection="new-arrivals"><span>✦</span> New Arrivals</button>
+      <button type="button" data-action="drawer-collection" data-collection="best-sellers"><span>★</span> Best Sellers</button>
+      <button type="button" data-action="drawer-collection" data-collection="trending"><span>↗</span> Trending Jewellery</button>
+      <button type="button" data-action="drawer-collection" data-collection="bridal"><span>❋</span> Bridal Collection</button>
+      <button type="button" data-action="drawer-offers"><span>%</span> Special Offers</button>
+      <button type="button" data-action="drawer-quiz"><span>✧</span> Quiz and Rewards</button>
+      <button type="button" data-action="wishlist-open"><span>♡</span> My Wishlist</button>
+      <button type="button" data-action="cart-open"><span>♧</span> My Cart</button>
+      <button type="button" data-action="orders-open"><span>▤</span> My Orders</button>
+      <button type="button" data-action="account-open"><span>○</span> My Account</button>
+      <a href="#footerSupport"><span>☏</span> Contact Us</a>
+    </nav>
+    <div class="drawer-categories">
+      <button class="drawer-section-toggle" id="categorySectionToggle" type="button" aria-expanded="false">Jewellery Categories <span>＋</span></button>
+      <div class="drawer-category-list" id="drawerCategoryList" hidden>
+        <button type="button" data-action="drawer-category" data-category="Gold Necklaces">Gold Necklaces</button>
+        <button type="button" data-action="drawer-category" data-category="Gold Earrings">Gold Earrings</button>
+        <button type="button" data-action="drawer-category" data-category="Gold Bangles">Gold Bangles</button>
+        <button type="button" data-action="drawer-category" data-category="Gold Rings">Gold Rings</button>
+        <button type="button" data-action="drawer-category" data-category="Gold Chains">Gold Chains</button>
+        <button type="button" data-action="drawer-category" data-category="Bridal Jewellery Sets">Bridal Jewellery Sets</button>
+        <button type="button" data-action="drawer-category" data-category="Gold Waist Belts">Gold Waist Belts</button>
+        <button type="button" data-action="drawer-category" data-category="Kids Jewellery">Kids Jewellery</button>
+        <button type="button" data-action="drawer-category" data-category="Necklaces">Necklaces</button>
+        <button type="button" data-action="drawer-category" data-category="Haram">Haram</button>
+        <button type="button" data-action="drawer-category" data-category="Temple Jewellery">Temple Jewellery</button>
+        <button type="button" data-action="drawer-category" data-category="Bridal Jewellery">Bridal Jewellery</button>
+        <button type="button" data-action="drawer-category" data-category="Gold Jewellery">Gold Jewellery</button>
+        <button type="button" data-action="drawer-category" data-category="Silver Jewellery">Silver Jewellery</button>
+        <button type="button" data-action="drawer-category" data-category="Antique Jewellery">Antique Jewellery</button>
+        <button type="button" data-action="drawer-category" data-category="Kundan Jewellery">Kundan Jewellery</button>
+        <button type="button" data-action="drawer-category" data-category="Polki Jewellery">Polki Jewellery</button>
+        <button type="button" data-action="drawer-category" data-category="Jhumkas">Jhumkas</button>
+        <button type="button" data-action="drawer-category" data-category="Earrings">Earrings</button>
+        <button type="button" data-action="drawer-category" data-category="Bangles">Bangles</button>
+        <button type="button" data-action="drawer-category" data-category="Vaddanam / Waist Belts">Vaddanam / Waist Belts</button>
+        <button type="button" data-action="drawer-category" data-category="Maang Tikka">Maang Tikka</button>
+        <button type="button" data-action="drawer-category" data-category="Mangalsutra">Mangalsutra</button>
+        <button type="button" data-action="drawer-category" data-category="Chains">Chains</button>
+        <button type="button" data-action="drawer-category" data-category="Rings">Rings</button>
+        <button type="button" data-action="drawer-category" data-category="Bracelets">Bracelets</button>
+        <button type="button" data-action="drawer-category" data-category="Anklets">Anklets</button>
+        <button type="button" data-action="drawer-category" data-category="Nose Pins">Nose Pins</button>
+        <button type="button" data-action="drawer-category" data-category="Choker Sets">Choker Sets</button>
+        <button type="button" data-action="drawer-category" data-category="Necklace Sets">Necklace Sets</button>
+        <button type="button" data-action="drawer-category" data-category="Bridal Combo Sets">Bridal Combo Sets</button>
+        <button type="button" data-action="drawer-category" data-category="Kids Jewellery">Kids Jewellery</button>
+        <button type="button" data-action="drawer-category" data-category="Men's Jewellery">Men's Jewellery</button>
+        <button type="button" data-action="drawer-category" data-category="Bridal Gold Haram">Bridal Gold Haram</button>
+        <button type="button" data-action="drawer-category" data-category="Kasu Mala">Kasu Mala</button>
+        <button type="button" data-action="drawer-category" data-category="Mango Mala">Mango Mala</button>
+        <button type="button" data-action="drawer-category" data-category="Lakshmi Kasu Necklace">Lakshmi Kasu Necklace</button>
+        <button type="button" data-action="drawer-category" data-category="Antique Gold Jewellery">Antique Gold Jewellery</button>
+        <button type="button" data-action="drawer-category" data-category="Bridal Choker Sets">Bridal Choker Sets</button>
+        <button type="button" data-action="drawer-category" data-category="Vaddanam (Waist Belt)">Vaddanam (Waist Belt)</button>
+        <button type="button" data-action="drawer-category" data-category="Jhumkas and Earrings">Jhumkas and Earrings</button>
+        <button type="button" data-action="drawer-category" data-category="Bridal Necklaces">Bridal Necklaces</button>
+        <button type="button" data-action="drawer-category" data-category="Oddiyanam">Oddiyanam</button>
+        <button type="button" data-action="drawer-category" data-category="Traditional Long Chains">Traditional Long Chains</button>
+        <button type="button" data-action="drawer-category" data-category="South Indian Bridal Jewellery Sets">South Indian Bridal Jewellery Sets</button>
+      </div>
+    </div>
+  </aside>
+  <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg container-xl">
+      <button class="menu-button" id="openSidebar" type="button" aria-label="Open navigation" aria-controls="sideDrawer" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a class="brand" href="#" aria-label="Sri Lakshmi Jewels home"><span class="brand-mark">ஸ்ரீ</span><span class="brand-name">SRI LAKSHMI <small>J E W E L S</small></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Open navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav mx-auto">
+          <a class="nav-link" href="#collections" data-i18n="navCollections">Collections</a>
+          <a class="nav-link" href="#story" data-i18n="navStory">Our Story</a>
+          <a class="nav-link" href="#quiz" data-i18n="navQuiz">Jewellery Quiz</a>
+          <a class="nav-link" href="#tryon" data-i18n="navTryOn">Virtual Try-on</a>
+        </div>
+        <div class="nav-actions">
+          <label class="visually-hidden" for="languageSelect">Language</label>
+          <select id="languageSelect" class="language-select" aria-label="Choose language"><option value="en">EN</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option></select>
+          <button class="icon-button" id="searchToggle" aria-label="Search products" title="Search">⌕</button>
+          <button class="icon-button position-relative" id="wishlistOpen" aria-label="Open wishlist" title="Wishlist">♡<span class="count-badge" id="wishlistCount">0</span></button>
+          <button class="icon-button position-relative" id="cartOpen" aria-label="Open shopping bag" title="Shopping bag">♧<span class="count-badge" id="cartCount">0</span></button>
+          <button class="account-button" id="accountOpen">Sign in</button>
+        </div>
+      </div>
+    </nav>
+    <form class="search-panel container-xl" id="searchForm" role="search" autocomplete="off">
+      <div class="search-input-wrap"><input id="searchInput" type="search" placeholder="Search gold necklaces, bridal haram, jhumkas…" aria-label="Search jewellery" aria-controls="searchSuggestions" aria-autocomplete="list"><button class="search-clear" id="clearSearch" type="button" aria-label="Clear search" title="Clear search">×</button><div class="search-suggestions" id="searchSuggestions" role="listbox" hidden></div></div>
+      <button id="searchGo" class="btn btn-maroon" type="submit">Search</button>
+    </form>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-line"></span> MADE FOR YOUR MOMENTS</span>
+        <h1 data-i18n="heroTitle">Celebrate Your Tradition with Timeless Jewellery</h1>
+        <p>For the vows you make, the stories you inherit, and every beautiful moment still to come.</p>
+        <div class="hero-buttons"><a class="btn btn-gold" href="#collections" data-i18n="shopNow">Shop now <span>↗</span></a><a class="text-link" href="#collections" data-i18n="explore">Explore collections <span>→</span></a></div>
+        <div class="hero-note"><span class="avatar-stack"><i>✿</i><i>✦</i><i>❋</i></span><span>Loved by <strong>2,400+</strong> families<br>across South India</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image"></div><div class="hero-image-tag"><span>THE BRIDAL EDIT</span><strong>Made to be remembered.</strong><a href="#collections">Discover the edit ↗</a></div>
+        <div class="hero-stamp"><span>CRAFTED<br>WITH LOVE</span><b>✳</b></div>
+      </div>
+      <div class="hero-side-label">ROOTED IN HERITAGE · MADE FOR YOU</div>
+    </section>
+
+    <section class="trust-strip container-xl" aria-label="Our promises">
+      <div><span class="trust-icon">✧</span><span><strong>Thoughtfully crafted</strong><small>Every detail, with care</small></span></div>
+      <div><span class="trust-icon">◇</span><span><strong>Quality you can trust</strong><small>Made to become an heirloom</small></span></div>
+      <div><span class="trust-icon">♡</span><span><strong>Here for your big day</strong><small>Personal styling, always</small></span></div>
+      <div><span class="trust-icon">↗</span><span><strong>Delivered with love</strong><small>Across India, with care</small></span></div>
+    </section>
+
+    <section class="section-block collections-section" id="collections">
+      <div class="section-heading container-xl">
+        <div><span class="eyebrow">A LITTLE SOMETHING FOR EVERY STORY</span><h2 data-i18n="collectionTitle">Find your forever piece</h2></div>
+        <a class="text-link" href="#productGrid">Shop all jewellery <span>→</span></a>
+      </div>
+      <div class="category-scroller container-xl" id="categoryList" aria-label="Jewellery categories"></div>
+      <div class="listing-controls container-xl">
+        <button class="filter-toggle" id="filterToggle" type="button">☷ Filters <span id="activeFilterCount"></span></button>
+        <div class="filter-panel" id="filterPanel" hidden>
+          <label>Category<select id="filterCategory"><option value="">All categories</option></select></label>
+          <label>Material<select id="filterMaterial"><option value="">All materials</option></select></label>
+          <label>Jewellery type<select id="filterType"><option value="">All types</option></select></label>
+          <label>Minimum ₹<input id="filterMinPrice" type="number" min="0" step="1000" placeholder="0"></label>
+          <label>Maximum ₹<input id="filterMaxPrice" type="number" min="0" step="1000" placeholder="100000"></label>
+          <label>Minimum discount<select id="filterDiscount"><option value="">Any discount</option><option value="10">10% or more</option><option value="20">20% or more</option><option value="30">30% or more</option></select></label>
+          <label>Minimum rating<select id="filterRating"><option value="">Any rating</option><option value="4">4★ & up</option><option value="4.5">4.5★ & up</option></select></label>
+          <label>Availability<select id="filterAvailability"><option value="">All stock</option><option value="in-stock">In stock</option><option value="out-of-stock">Out of stock</option></select></label>
+          <button class="btn btn-maroon" id="applyFilters" type="button">Apply filters</button>
+          <button class="clear-filters" id="clearFilters" type="button">Clear</button>
+        </div>
+      </div>
+      <div class="products-toolbar container-xl"><div><span class="eyebrow" id="productEyebrow">THE SRI LAKSHMI EDIT</span><h3 id="productHeading">Handpicked for you</h3></div><div class="sort-control"><label for="sortSelect">Sort by</label><select id="sortSelect"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="newest">Newest First</option><option value="popularity">Popularity</option><option value="rating">Customer Rating</option><option value="discount">Highest Discount</option></select></div></div>
+      <div class="search-results container-xl" id="searchResults" aria-live="polite" hidden></div>
+      <div class="product-grid container-xl" id="productGrid" aria-live="polite"></div>
+      <div class="center-action"><button class="btn btn-outline-maroon" id="showMore">Discover more pieces <span>→</span></button></div>
+    </section>
+
+    <section class="recommendation-section" id="recommendationSection">
+      <div class="container-xl recommendation-inner"><div><span class="eyebrow">A LITTLE MAGIC, JUST FOR YOU</span><h2>Pieces that feel like <em>you.</em></h2><p>Thoughtful picks inspired by what you love.</p></div><div class="recommendation-cards" id="recommendationGrid"></div></div>
+    </section>
+
+    <section class="offer-banner container-xl">
+      <div class="offer-pattern"></div><div class="offer-copy"><span class="eyebrow">A WEDDING SEASON WISH</span><h2>Your forever<br>starts with a little <em>gold.</em></h2><p>Make your first moment with us a little more special.</p><a class="btn btn-cream" href="#collections">Explore the bridal edit <span>→</span></a></div><div class="offer-side"><span>FIRST ORDER</span><strong>10<small>%</small></strong><span>OFF YOUR FIRST ORDER</span><b>Use code <code>FIRST10</code></b></div>
+    </section>
+
+    <section class="story-section" id="story"><div class="story-image"><div class="story-image-note">A STORY IN EVERY DETAIL <span>✳</span></div></div><div class="story-copy"><span class="eyebrow">A LEGACY, WORN CLOSE</span><h2>Some things are<br>too beautiful to<br><em>begin with us.</em></h2><p>They begin with her — the necklace she wore on her wedding day, the bangles passed from one generation to the next. At Sri Lakshmi, we create pieces that honour where you come from, and go wherever your story takes you.</p><a class="text-link" href="#collections">Get to know our craft <span>→</span></a></div></section>
+
+    <section class="quiz-section" id="quiz"><div class="quiz-orb">✦</div><div class="container-xl quiz-inner"><div><span class="eyebrow">A LITTLE WISDOM, A LITTLE REWARD</span><h2>How well do you know<br>your <em>heritage?</em></h2><p>Five quick questions. A lovely little reward waiting at the end.</p><button class="btn btn-gold" id="startQuiz">Take the jewellery quiz <span>→</span></button><div class="quiz-result" id="quizResult" aria-live="polite"></div></div><div class="quiz-card"><div class="quiz-card-icon">❋</div><span>THE SRI LAKSHMI<br>JEWELLERY QUIZ</span><b>5</b><small>questions · under 2 mins</small></div></div></section>
+
+    <section class="tryon-section section-block" id="tryon"><div class="container-xl"><div class="section-heading"><div><span class="eyebrow">A LITTLE PREVIEW OF FOREVER</span><h2>See how it feels on <em>you.</em></h2><p>Choose a piece and a photo to preview the look, right here in your browser.</p></div></div><div class="tryon-layout"><div class="tryon-controls"><label class="upload-label" for="tryOnUpload"><span>＋</span><strong>Add your photo</strong><small>Your photo stays on this device.</small></label><input id="tryOnUpload" type="file" accept="image/*" hidden><label for="tryOnProduct">Choose a necklace</label><select id="tryOnProduct"></select><label for="overlaySize">Adjust the preview</label><input id="overlaySize" type="range" min="90" max="260" value="160"><p class="tryon-disclaimer">A playful, browser-only preview — not a photorealistic virtual fitting.</p></div><div class="tryon-stage" id="tryOnStage"><div class="tryon-placeholder"><span>✧</span><strong>Your moment, your way.</strong><small>Add a photo to begin your preview.</small></div><img id="tryOnPerson" alt="Your virtual try-on photo" hidden><div class="necklace-overlay" id="necklaceOverlay" hidden>✧</div></div></div></div></section>
+
+    <section class="testimonials-section"><div class="container-xl"><div class="section-heading"><div><span class="eyebrow">KIND WORDS, KEPT CLOSE</span><h2>A little love from <em>our brides.</em></h2></div><span class="review-score">★★★★★ <b>4.9</b> <small>from our lovely customers</small></span></div><div class="review-grid"><article class="review-card"><div class="review-stars">★★★★★</div><p>“The haaram was even more beautiful in person. My mother recognised the design from her own wedding jewellery — we both got a little teary.”</p><div class="review-author"><span class="review-avatar">A</span><span><strong>Ananya R.</strong><small>Chennai · Bridal collection</small></span><span class="verified">✓ VERIFIED</span></div></article><article class="review-card"><div class="review-stars">★★★★★</div><p>“The team helped me choose a set that felt like me. The little details, the packaging, the care — it all felt so personal.”</p><div class="review-author"><span class="review-avatar avatar-two">S</span><span><strong>Sravya K.</strong><small>Hyderabad · Bridal set</small></span><span class="verified">✓ VERIFIED</span></div></article><article class="review-card"><div class="review-stars">★★★★★</div><p>“I bought the bangles for my daughter’s engagement. The craftsmanship is lovely, and now I’m saving a pair for my granddaughter too.”</p><div class="review-author"><span class="review-avatar avatar-three">M</span><span><strong>Meenakshi P.</strong><small>Bengaluru · Bangles</small></span><span class="verified">✓ VERIFIED</span></div></article></div></div></section>
+
+    <section class="tracking-section container-xl" id="tracking"><div><span class="eyebrow">YOUR ORDER, EVERY STEP</span><h2>A little note on <em>where it is.</em></h2><p>Enter your order number and checkout phone to see the latest update.</p></div><form id="trackingForm" class="tracking-form"><input name="orderId" placeholder="Order number (e.g. SLJ-…)" required><input name="phone" placeholder="Checkout phone number" required><button class="btn btn-maroon">Track order <span>→</span></button><div id="trackingResult" aria-live="polite"></div></form></section>
+
+    <section class="newsletter-section"><div class="container-xl newsletter-inner"><div><span class="eyebrow">A NOTE FROM US, NOW AND THEN</span><h2>Good things, <em>gently delivered.</em></h2><p>New heirlooms, styling notes, and little surprises. No noise.</p></div><form id="newsletterForm"><label for="newsletterEmail" class="visually-hidden">Your email</label><input id="newsletterEmail" type="email" placeholder="Your email address" required><button class="btn btn-gold">Count me in <span>→</span></button><small id="newsletterMessage">By subscribing, you agree to our occasional notes.</small></form></div></section>
+  </main>
+
+  <footer class="site-footer" id="footerSupport"><div class="container-xl footer-grid"><div class="footer-brand"><a class="brand" href="#"><span class="brand-mark">ஸ்ரீ</span><span class="brand-name">SRI LAKSHMI <small>J E W E L S</small></span></a><p>For the stories you inherit<br>and the ones you make.</p></div><div><h3>EXPLORE</h3><a href="#collections">All jewellery</a><a href="#quiz">Jewellery quiz</a><a href="#tryon">Virtual try-on</a></div><div><h3>WE'RE HERE</h3><a href="#tracking">Track your order</a><a href="#story">Our story</a><button class="footer-link" id="footerAccount">My account</button></div><div><h3>LET'S KEEP IN TOUCH</h3><p>Questions about a piece? We would love to help.</p><a href="mailto:hello@srilakshmijewels.com">hello@srilakshmijewels.com</a><div class="social-links"><a href="#story" aria-label="Instagram">ig</a><a href="#story" aria-label="Pinterest">p</a><a href="#story" aria-label="Facebook">f</a></div></div></div><div class="container-xl footer-bottom"><span>© 2026 Sri Lakshmi Jewels. Made with care in India.</span><span>Privacy · Terms · Jewellery care</span><span>Secure checkout · Thoughtful delivery</span></div></footer>
+
+  <button class="chat-launcher" id="chatLauncher" aria-label="Chat with our jewellery assistant">✧<span>Ask us anything</span></button>
+  <aside class="chat-panel" id="chatPanel" hidden><div class="chat-header"><span><strong>Your jewellery guide</strong><small>Here to help, just like a friend</small></span><button id="chatClose" aria-label="Close chat">×</button></div><div class="chat-messages" id="chatMessages"><div class="chat-bubble assistant">Vanakkam! Looking for a bridal piece, a little styling help, or something else?</div></div><form id="chatForm"><input id="chatInput" placeholder="Ask us anything…" maxlength="500" required><button aria-label="Send message">↑</button></form></aside>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" aria-live="polite"></div>
+  <div class="modal fade" id="appModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="modalTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body" id="modalBody"></div></div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

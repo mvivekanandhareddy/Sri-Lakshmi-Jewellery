@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#641f2a">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{{ product.name }} | Sri Lakshmi South Indian Bridal Jewellery</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="announcement-bar">A little something for your big day <span>— enjoy 10% off your first order with FIRST10</span></div>
+  <header class="site-header">
+    <nav class="navbar container-xl product-page-nav">
+      <a class="brand" href="/" aria-label="Sri Lakshmi Jewels home"><span class="brand-mark">ஸ்ரீ</span><span class="brand-name">SRI LAKSHMI <small>J E W E L S</small></span></a>
+      <a class="btn btn-outline-maroon" href="/#collections">Continue shopping <span>→</span></a>
+    </nav>
+  </header>
+  <main class="container-xl product-page">
+    <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span> / </span><a href="/#collections">{{ product.category }}</a><span> / </span><span>{{ product.name }}</span></nav>
+    <section class="product-page-detail">
+      <div class="product-page-image"><img src="{{ product.image }}" alt="{{ product.name }}"></div>
+      <div class="product-page-info">
+        <span class="product-category">{{ product.category }}</span>
+        <h1>{{ product.name }}</h1>
+        <p class="product-page-rating"><strong>{{ "%.1f"|format(product.rating|default(4.5)) }} ★</strong> · {{ (product.reviews|length) if product.reviews else "New" }} customer reviews</p>
+        <div class="product-page-price"><strong>₹{{ "{:,}".format(product.price) }}</strong>
+          {% if product.originalPrice and product.originalPrice > product.price %}
+          <del>₹{{ "{:,}".format(product.originalPrice) }}</del><span>{{ product.discountPercent }}% off</span>
+          {% endif %}
+        </div>
+        <p class="product-page-description">{{ product.description }}</p>
+        <dl class="product-page-specs">
+          <div><dt>Product ID</dt><dd>{{ product.id }}</dd></div>
+          <div><dt>Material</dt><dd>{{ product.material|default("22K Gold") }}</dd></div>
+          <div><dt>Jewellery type</dt><dd>{{ product.jewelleryType|default(product.category) }}</dd></div>
+          <div><dt>Weight</dt><dd>{{ product.weight }} g</dd></div>
+          <div><dt>Availability</dt><dd class="{{ 'stock-out' if product.stock|int <= 0 else 'stock-in' }}">{{ "In stock · " ~ product.stock ~ " available" if product.stock|int > 0 else "Currently unavailable" }}</dd></div>
+        </dl>
+        {% if product.sampleInventory %}<p class="sample-data-note">Sample catalog item · illustrative image, price and stock are for demonstration, not live inventory.</p>{% endif %}
+        {% if product.stock|int > 0 %}
+        <div class="product-page-buy">
+          <label for="productQuantity">Quantity</label>
+          <input id="productQuantity" type="number" min="1" max="{{ [product.stock|int, 20]|min }}" value="1">
+          <button class="btn btn-maroon" id="productAddCart" type="button">Add to cart</button>
+          <button class="btn btn-gold" id="productBuyNow" type="button">Buy now</button>
+          <button class="btn btn-outline-maroon" id="productWishlist" type="button">♡ Add to wishlist</button>
+        </div>
+        {% else %}
+        <button class="btn btn-maroon" type="button" disabled>Currently unavailable</button>
+        {% endif %}
+        <p id="productActionMessage" class="product-action-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="product-page-reviews" aria-labelledby="productReviewsHeading">
+      <div class="section-heading"><div><span class="eyebrow">CUSTOMER NOTES</span><h2 id="productReviewsHeading">Reviews and ratings</h2></div></div>
+      {% if reviews %}
+      <div class="product-review-list">
+        {% for review in reviews %}
+        <article class="product-review">
+          <strong>{{ review.name }}</strong><span>{{ review.rating }} ★</span>
+          <p>{{ review.comment }}</p><small>{{ review.createdAt[:10] }}</small>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="product-review-empty">No customer reviews yet.</p>
+      {% endif %}
+      {% if user %}
+      <form id="productReviewForm" class="product-review-form">
+        <label for="reviewRating">Your rating</label>
+        <select id="reviewRating" name="rating"><option value="5">5 — Excellent</option><option value="4">4 — Very good</option><option value="3">3 — Good</option><option value="2">2 — Fair</option><option value="1">1 — Needs improvement</option></select>
+        <label for="reviewComment">Your review</label>
+        <textarea id="reviewComment" name="comment" minlength="3" maxlength="600" required></textarea>
+        <button class="btn btn-outline-maroon" type="submit">Share your experience</button>
+      </form>
+      {% else %}
+      <p class="product-review-empty"><a href="/">Sign in</a> to share your experience.</p>
+      {% endif %}
+    </section>
+    {% if related %}
+    <section class="product-page-related">
+      <div class="section-heading"><div><span class="eyebrow">MORE TO LOVE</span><h2>Explore this collection</h2></div></div>
+      <div class="product-page-related-grid">
+        {% for item in related %}
+        <a class="product-page-related-card" href="{{ url_for('product_page', product_id=item.id) }}">
+          <img src="{{ item.image }}" alt="{{ item.name }}" loading="lazy">
+          <span>{{ item.name }}</span><strong>₹{{ "{:,}".format(item.price) }}</strong>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+  <footer class="product-page-footer"><a class="brand" href="/"><span class="brand-mark">ஸ்ரீ</span><span class="brand-name">SRI LAKSHMI <small>J E W E L S</small></span></a><span>Rooted in heritage · made for you</span></footer>
+  <script nonce="{{ csp_nonce }}">
+    (() => {
+      const productId = {{ product.id|tojson }};
+      const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+      const message = document.getElementById("productActionMessage");
+      const wishlistButton = document.getElementById("productWishlist");
+      async function send(url, method, body) {
+        const response = await fetch(url, {
+          method,
+          headers: { "X-CSRF-Token": csrfMeta.content, ...(body ? { "Content-Type": "application/json" } : {}) },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "Something went wrong. Please try again.");
+        if (result.csrfToken) csrfMeta.content = result.csrfToken;
+        return result;
+      }
+      async function refreshWishlist() {
+        try {
+          const state = await send("/api/state", "GET");
+          const saved = state.wishlist.includes(productId);
+          wishlistButton.textContent = saved ? "♥ Remove from wishlist" : "♡ Add to wishlist";
+          wishlistButton.dataset.saved = String(saved);
+        } catch (error) {
+          message.textContent = error.message;
+        }
+      }
+      document.getElementById("productAddCart")?.addEventListener("click", async () => {
+        const quantity = Number(document.getElementById("productQuantity").value);
+        try {
+          await send(`/api/cart/${encodeURIComponent(productId)}`, "POST", { quantity });
+          message.textContent = "Added to your cart.";
+        } catch (error) {
+          message.textContent = error.message;
+        }
+      });
+      document.getElementById("productBuyNow")?.addEventListener("click", async () => {
+        const quantity = Number(document.getElementById("productQuantity").value);
+        try {
+          await send(`/api/cart/${encodeURIComponent(productId)}`, "POST", { quantity });
+          window.location.assign("/?checkout=1");
+        } catch (error) {
+          message.textContent = error.message;
+        }
+      });
+      wishlistButton?.addEventListener("click", async () => {
+        const remove = wishlistButton.dataset.saved === "true";
+        try {
+          const result = await send(`/api/wishlist/${encodeURIComponent(productId)}`, remove ? "DELETE" : "POST");
+          const saved = result.wishlist.includes(productId);
+          wishlistButton.textContent = saved ? "♥ Remove from wishlist" : "♡ Add to wishlist";
+          wishlistButton.dataset.saved = String(saved);
+          message.textContent = saved ? "Saved to your wishlist." : "Removed from your wishlist.";
+        } catch (error) {
+          message.textContent = error.message;
+        }
+      });
+      document.getElementById("productReviewForm")?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const values = Object.fromEntries(new FormData(event.currentTarget));
+        try {
+          await send(`/api/products/${encodeURIComponent(productId)}/reviews`, "POST", {
+            rating: Number(values.rating),
+            comment: values.comment,
+          });
+          window.location.reload();
+        } catch (error) {
+          message.textContent = error.message;
+        }
+      });
+      refreshWishlist();
+    })();
+  </script>
+</body>
+</html>
