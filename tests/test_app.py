@@ -3,7 +3,9 @@ import tempfile
 import unittest
 from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
 
+import app as app_module
 from app import make_app
 from PIL import Image
 from werkzeug.security import check_password_hash
@@ -216,7 +218,98 @@ class StorefrontTests(unittest.TestCase):
         )
         self.assertIsNotNone(store.get("products", "jewel-95", "product"))
 
-    def test_product_page_art_cart_and_wishlist_work_for_expanded_model(self):
+    def test_seed_catalog_uses_only_unique_real_photos(self):
+        products = sorted(
+            self.app.extensions["jewels_store"].all("products"),
+            key=lambda product: int(product["id"].split("-")[1]),
+        )
+        images = [product["image"] for product in products]
+
+        self.assertEqual(len(products), 119)
+        self.assertEqual(len(set(images)), len(products))
+        for product in products:
+            product_number = int(product["id"].split("-")[1])
+            self.assertEqual(
+                product["image"],
+                "/static/images/products/jewel-%02d.jpg" % product_number,
+            )
+
+        first_photo = self.client.get("/static/images/products/jewel-01.jpg")
+        self.assertEqual(first_photo.status_code, 200)
+        self.assertTrue(first_photo.mimetype.startswith("image/jpeg"))
+        first_photo.close()
+
+        self.assertEqual(self.client.get("/product-art/jewel-49.svg").status_code, 404)
+
+    def test_seed_catalog_prefers_available_local_product_photos(self):
+        image_directory = Path(self.temp_dir.name) / "static" / "images" / "products"
+        image_directory.mkdir(parents=True)
+        (image_directory / "jewel-01.jpg").write_bytes(b"photo")
+
+        with patch.object(app_module, "ROOT", Path(self.temp_dir.name)):
+            products = app_module.product_seed()
+
+        self.assertEqual(products[0]["image"], "/static/images/products/jewel-01.jpg")
+        self.assertEqual(products[1]["image"], "/static/images/products/jewel-02.jpg")
+
+    def test_catalog_image_migration_replaces_seed_photos_but_preserves_uploads(self):
+        store = self.app.extensions["jewels_store"]
+        repeated_photo = (
+            "https://images.unsplash.com/photo-1611652022419-a9419f74343d"
+            "?auto=format&fit=crop&w=900&q=85"
+        )
+        legacy_sample = store.get("products", "jewel-01", "product")
+        legacy_sample["image"] = repeated_photo
+        legacy_sample["images"] = [
+            repeated_photo,
+            "https://images.unsplash.com/photo-1617038220319-276d3cfab638"
+            "?auto=format&fit=crop&w=900&q=82",
+        ]
+        legacy_sample.pop("sampleInventory", None)
+        store.put("products", "jewel-01", "product", legacy_sample)
+
+        uploaded_product = store.get("products", "jewel-02", "product")
+        uploaded_product["image"] = "/product-images/owner-upload.webp"
+        uploaded_product["images"] = [uploaded_product["image"]]
+        store.put("products", "jewel-02", "product", uploaded_product)
+
+        old_ring_file = store.get("products", "jewel-49", "product")
+        old_ring_file["image"] = "/product-art/jewel-49.svg"
+        old_ring_file["images"] = [old_ring_file["image"]]
+        store.put("products", "jewel-49", "product", old_ring_file)
+
+        make_app({
+            "TESTING": True,
+            "SECRET_KEY": "test-secret-key-with-enough-entropy-123456",
+            "DATABASE_PATH": str(Path(self.temp_dir.name) / "store.db"),
+            "UPLOAD_FOLDER": str(Path(self.temp_dir.name) / "uploads"),
+            "ADMIN_EMAIL": "owner@example.com",
+            "ADMIN_PASSWORD": "safe-test-password-2026",
+        })
+
+        migrated_sample = store.get("products", "jewel-01", "product")
+        self.assertEqual(
+            migrated_sample["image"],
+            "/static/images/products/jewel-01.jpg",
+        )
+        self.assertEqual(
+            migrated_sample["images"],
+            ["/static/images/products/jewel-01.jpg"],
+        )
+        preserved_upload = store.get("products", "jewel-02", "product")
+        self.assertEqual(preserved_upload["image"], "/product-images/owner-upload.webp")
+        self.assertEqual(preserved_upload["images"], ["/product-images/owner-upload.webp"])
+        migrated_old_ring = store.get("products", "jewel-49", "product")
+        self.assertEqual(
+            migrated_old_ring["image"],
+            "/static/images/products/jewel-49.jpg",
+        )
+        self.assertEqual(
+            migrated_old_ring["images"],
+            ["/static/images/products/jewel-49.jpg"],
+        )
+
+    def test_product_page_photo_cart_and_wishlist_work_for_expanded_model(self):
         product_page = self.client.get("/products/jewel-32")
         self.assertEqual(product_page.status_code, 200)
         self.assertIn(b"Kanchipuram Temple Necklace", product_page.data)
@@ -224,15 +317,13 @@ class StorefrontTests(unittest.TestCase):
         self.assertIn(b"productBuyNow", product_page.data)
         self.assertIn(b"productWishlist", product_page.data)
 
-        artwork = self.client.get("/product-art/jewel-32.svg")
-        self.assertEqual(artwork.status_code, 200)
-        self.assertTrue(artwork.mimetype.startswith("image/svg+xml"))
-        self.assertIn(b"ILLUSTRATIVE SAMPLE ART", artwork.data)
+        self.assertEqual(self.client.get("/product-art/jewel-32.svg").status_code, 404)
         for product_id in ("jewel-96", "jewel-119"):
             product = self.app.extensions["jewels_store"].get("products", product_id, "product")
             model_image = self.client.get(product["image"])
             self.assertEqual(model_image.status_code, 200)
-            self.assertTrue(model_image.mimetype.startswith("image/svg+xml"))
+            self.assertTrue(model_image.mimetype.startswith("image/jpeg"))
+            model_image.close()
         self.assertEqual(self.client.get("/products/not-a-product").status_code, 404)
 
         added = self.request_json("POST", "/api/cart/jewel-32", {"quantity": 2})

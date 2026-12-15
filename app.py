@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
-import html
 import hmac
 import json
 import os
@@ -587,6 +585,13 @@ class DynamoStore:
         return updated, None
 
 
+def seeded_product_image(product_id: str) -> str:
+    product_number = int(product_id.split("-")[1])
+    if not 1 <= product_number <= 119:
+        raise ValueError("Seeded product ID must be between jewel-01 and jewel-119.")
+    return "/static/images/products/%s.jpg" % product_id
+
+
 def product_seed() -> List[Dict[str, Any]]:
     entries = [
         ("Temple Lakshmi Bridal Haaram", "Temple Jewellery", "Antique Gold", "Lakshmi kasu haram", 48500, "A statement long haaram with Lakshmi motifs and antique gold finish.", "photo-1611652022419-a9419f74343d", 36.5),
@@ -724,11 +729,7 @@ def product_seed() -> List[Dict[str, Any]]:
         original = price + round(price * (0.12 + (index % 4) * 0.04))
         discount = round((original - price) * 100 / original)
         product_id = "jewel-%02d" % (index + 1)
-        image = (
-            "/product-art/%s.svg" % product_id
-            if index >= 31
-            else "https://images.unsplash.com/%s?auto=format&fit=crop&w=900&q=85" % photo
-        )
+        image = seeded_product_image(product_id)
         products.append({
             "id": product_id,
             "productId": product_id,
@@ -745,10 +746,7 @@ def product_seed() -> List[Dict[str, Any]]:
             "discountPercent": discount,
             "description": description,
             "image": image,
-            "images": [image] if index >= 31 else [
-                image,
-                "https://images.unsplash.com/%s?auto=format&fit=crop&w=900&q=82" % ("photo-1617038220319-276d3cfab638" if index % 2 == 0 else "photo-1630019852942-f89202989a59"),
-            ],
+            "images": [image],
             "stock": 0 if index in (7, 21) else 3 + (index % 12),
             "featured": index < 12,
             "newArrival": index >= 22,
@@ -1022,56 +1020,6 @@ def make_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
             csrf_token=session["csrf_token"],
             csp_nonce=g.csp_nonce,
         )
-
-    @app.get("/product-art/<product_id>.svg")
-    def product_art(product_id: str) -> Any:
-        product = find("products", product_id, "product")
-        if not product:
-            abort(404)
-        digest = hashlib.sha256(product_id.encode("utf-8")).digest()
-        gold = ("#b58a3d", "#d4ae63", "#a97825", "#c99a45")[digest[0] % 4]
-        gem = ("#8e2738", "#386b57", "#704784", "#c16b38")[digest[1] % 4]
-        category = str(product.get("category", "")).casefold()
-        jewellery_type = str(product.get("jewelleryType", "")).casefold()
-        title = html.escape(str(product.get("name", "Sri Lakshmi Jewels")))
-        if "ring" in jewellery_type:
-            ornament = f'<ellipse cx="300" cy="370" rx="118" ry="76" fill="none" stroke="{gold}" stroke-width="31"/><ellipse cx="300" cy="333" rx="30" ry="23" fill="{gem}" stroke="{gold}" stroke-width="12"/>'
-        elif any(term in jewellery_type for term in ("bangle", "kada", "bracelet", "waist belt", "vaddanam", "oddiyanam")) or any(term in category for term in ("waist belt", "oddiyanam")):
-            ornament = (
-                f'<ellipse cx="300" cy="365" rx="175" ry="105" fill="none" stroke="{gold}" stroke-width="30"/>'
-                f'<ellipse cx="300" cy="365" rx="175" ry="105" fill="none" stroke="{gem}" stroke-width="5" stroke-dasharray="5 24"/>'
-                f'<path d="M245 365 Q300 300 355 365 Q300 430 245 365Z" fill="{gold}" stroke="#8e6428" stroke-width="5"/>'
-                f'<circle cx="300" cy="365" r="22" fill="{gem}" stroke="#f8e6bd" stroke-width="5"/>'
-            )
-        elif any(term in jewellery_type for term in ("earring", "jhumka", "stud", "chandbali")) or category == "gold earrings":
-            ornament = "".join(
-                f'<g transform="translate({x} 0)"><circle cx="0" cy="275" r="24" fill="{gem}" stroke="{gold}" stroke-width="9"/><path d="M-45 305 Q0 325 45 305 L35 390 Q0 455 -35 390Z" fill="{gold}" stroke="#8e6428" stroke-width="5"/><circle cx="0" cy="375" r="17" fill="{gem}"/></g>'
-                for x in (230, 370)
-            )
-        else:
-            drops = "".join(
-                f'<circle cx="{190 + bead * 28}" cy="{418 + ((bead + digest[2] % 5) % 3) * 11}" r="{8 + digest[3] % 5}" fill="{gem}" stroke="{gold}" stroke-width="5"/>'
-                for bead in range(9)
-            )
-            ornament = (
-                f'<path d="M120 225 C155 480 445 480 480 225" fill="none" stroke="{gold}" stroke-width="22"/>'
-                f'<path d="M150 250 C180 430 420 430 450 250" fill="none" stroke="{gem}" stroke-width="7" stroke-dasharray="4 19"/>'
-                f'<path d="M250 395 Q300 355 350 395 L340 458 Q300 500 260 458Z" fill="{gold}" stroke="#8e6428" stroke-width="5"/>'
-                f'<circle cx="300" cy="416" r="20" fill="{gem}" stroke="#f8e6bd" stroke-width="5"/>{drops}'
-            )
-        svg = (
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" role="img">'
-            '<defs><linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#eee1ca"/></linearGradient>'
-            f'<radialGradient id="glow"><stop stop-color="#fff"/><stop offset="1" stop-color="{gold}"/></radialGradient></defs>'
-            '<rect width="600" height="700" fill="url(#paper)"/><circle cx="300" cy="335" r="218" fill="none" stroke="#dac49b" stroke-width="1"/>'
-            '<circle cx="300" cy="335" r="192" fill="none" stroke="#eadfc9" stroke-width="1"/>'
-            f'<g stroke-linecap="round" stroke-linejoin="round">{ornament}</g>'
-            '<path d="M282 164 Q300 145 318 164 L300 190Z" fill="url(#glow)"/>'
-            '<text x="300" y="575" text-anchor="middle" fill="#682630" font-family="Georgia,serif" font-size="21">SRI LAKSHMI JEWELS</text>'
-            f'<text x="300" y="610" text-anchor="middle" fill="#927c61" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">{title}</text>'
-            '<text x="300" y="651" text-anchor="middle" fill="#b48b48" font-family="Arial,sans-serif" font-size="10" letter-spacing="4">ILLUSTRATIVE SAMPLE ART</text></svg>'
-        )
-        return Response(svg, mimetype="image/svg+xml")
 
     @app.get("/api/products")
     def products_api() -> Any:
@@ -1887,14 +1835,46 @@ def make_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
         return api_error("Request is too large.", 413)
 
     def seed_data() -> None:
+        legacy_photo_ids = (
+            "photo-1611652022419-a9419f74343d",
+            "photo-1617038220319-276d3cfab638",
+            "photo-1630019852942-f89202989a59",
+        )
+
+        def is_default_sample_image(source: Any, product_id: str) -> bool:
+            if source == "/product-art/%s.svg" % product_id:
+                return True
+            if isinstance(source, str) and source.startswith(
+                "/static/images/products/jewel-"
+            ):
+                return True
+            return isinstance(source, str) and any(
+                source.startswith("https://images.unsplash.com/%s?" % photo_id)
+                for photo_id in legacy_photo_ids
+            )
+
         if not store.all("products"):
             for product in product_seed():
                 save("products", product)
         else:
-            existing_ids = {item["id"] for item in store.all("products")}
+            existing_products = {
+                item["id"]: item for item in store.all("products")
+            }
             for product in product_seed():
-                if product["id"] not in existing_ids:
+                existing = existing_products.get(product["id"])
+                if not existing:
                     save("products", product)
+                elif is_default_sample_image(existing.get("image"), product["id"]):
+                    existing["image"] = product["image"]
+                    previous_images = existing.get("images")
+                    if not isinstance(previous_images, list):
+                        previous_images = []
+                    existing["images"] = [product["image"]] + [
+                        source
+                        for source in previous_images
+                        if not is_default_sample_image(source, product["id"])
+                    ]
+                    save("products", existing)
         admin = user_by_email(app.config["ADMIN_EMAIL"])
         configured_admin_password = app.config["ADMIN_PASSWORD"]
         if not admin and configured_admin_password:

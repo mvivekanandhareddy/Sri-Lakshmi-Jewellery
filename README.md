@@ -9,7 +9,7 @@ A responsive South Indian bridal-jewellery storefront built with Flask, Bootstra
 - Collapsible Amazon/Flipkart-style navigation drawer with main shop links and 25 jewellery categories.
 - Backend-backed category, material, jewellery-type, price, discount, rating, availability and collection filters; sorting and load-more pagination.
 - 119-piece sample catalogue covering 15 South Indian bridal categories, including multiple models of harams, temple jewellery, kasu and mango malas, Lakshmi kasu necklaces, antique jewellery, choker sets, vaddanam, jhumkas, bangles, bridal necklaces, maang tikka, oddiyanam, long chains and bridal sets. Sample products include price, stock, material, weight, design, rating and sample-inventory labels.
-- Standalone product detail pages at `/products/<product-id>` with specifications, stock, quantity-aware cart actions, wishlist actions and related pieces. New sample models use unique locally rendered vector artwork; existing catalog photography remains available.
+- Standalone product detail pages at `/products/<product-id>` with specifications, stock, quantity-aware cart actions, wishlist actions and related pieces. Every seeded product uses its own realistic local photo; existing admin-uploaded product photos are preserved.
 - Product search covers names, descriptions, categories and curated jewellery terms, including the expanded gold categories.
 - The catalog migration is additive: stable sample product IDs are inserted when missing, while existing product records and admin edits are left untouched.
 - Profile editing, customer order history, and cancellation for Processing/Confirmed orders; private account and order APIs remain session-protected.
@@ -30,7 +30,7 @@ The storefront is functional for demonstration and order-management workflows, b
 
 The chat and recommendation experiences are local rule-based implementations, not a hosted generative-AI model. The try-on is a visual browser preview, not AI or photorealistic fitting. Order email/SMS notifications and Amazon SNS are not connected. These provider integrations need credentials, privacy review, and production configuration.
 
-Existing product photography is loaded from Unsplash URLs and requires an internet connection. Newly added sample models use locally generated illustrative vector artwork. All sample prices and stock counts are demonstration data, not live inventory.
+The supplied South Indian jewellery grids have been split into 128 unique local photographs. Every seeded product (`jewel-01`–`jewel-119`) uses its own realistic local photograph. Generated 2D and 3D illustration routes are disabled, and custom admin uploads remain supported. Sample prices and stock counts are demonstration data, not live inventory.
 
 ## Run locally
 
@@ -120,7 +120,7 @@ Setting `APP_ENV=production` (or `FLASK_ENV=production`) requires a configured s
 
 ## REST API overview
 
-- `GET /api/products?q=<search terms>`, `GET /api/products/<id>`, `GET /products/<id>`, `GET /product-art/<id>.svg`, `GET /api/recommendations`
+- `GET /api/products?q=<search terms>`, `GET /api/products/<id>`, `GET /products/<id>`, `GET /api/recommendations`
 - `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/me`
 - `GET /api/state`, `GET /api/wishlist`; `POST/PATCH/DELETE /api/cart/<id>`; `POST/DELETE /api/wishlist/<id>`
 - `POST /api/quiz/submit`, `POST /api/coupons/apply`, `POST /api/checkout`
